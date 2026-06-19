@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Fatima!</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff69b4,#8a2be2);
+    font-family:Arial,sans-serif;
+    overflow:hidden;
+}
+
+.card{
+    text-align:center;
+    color:white;
+    background:rgba(255,255,255,0.15);
+    padding:40px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 25px rgba(0,0,0,0.3);
+}
+
+h1{
+    font-size:55px;
+    animation:glow 2s infinite;
+}
+
+p{
+    font-size:24px;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+@keyframes glow{
+    0%{text-shadow:0 0 10px white;}
+    50%{text-shadow:0 0 30px white;}
+    100%{text-shadow:0 0 10px white;}
+}
+
+.heart{
+    position:absolute;
+    font-size:25px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🎉 Happy Birthday Fatima! 🎉</h1>
+
+    <p>
+        I hope your day is filled with happiness, laughter,
+        and lots of cake! 🎂
+    </p>
+
+    <p>
+        Wishing you an amazing year full of success,
+        good memories, and everything you wish for. ❤️
+    </p>
+
+    <button onclick="alert('🎂 HAPPY BIRTHDAY FATIMA! 🎂❤️')">
+        Open Your Gift 🎁
+    </button>
+</div>
+
+<script>
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (Math.random()*3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
